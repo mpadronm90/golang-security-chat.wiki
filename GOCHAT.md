@@ -1,4 +1,4 @@
-## Introducción
+### Introducción
 
 
 La asignatura de seguridad en el diseño de software ha despertado mis deseos de conocimientos acerca del inmenso mundo de la seguridad informática. Gracias a los conocimientos adquiridos en la misma he desarrollado GOCHA.
@@ -6,7 +6,7 @@ GOCHA es un chat seguro implementado en lenguaje GO.
 La seguridad nunca será garantizada al 100% pero sí podemos proteger nuestro sistema lo suficiente como para que muchos posibles atacantes pierdan el interés por el mismo.
 
 
-##  Objetivos
+###  Objetivos
 
 Los objetivos que se han marcado para la primera versión de GOCHA son los siguientes:
 
@@ -23,7 +23,7 @@ Recibir mensaje
 
 
 
-##  Módulo de Autenticación
+###  Módulo de Autenticación
 
 1- Modulo de LOGIN/REGISTRO
 
@@ -69,7 +69,7 @@ Se hace un hash de la contraseña con una sal generada previamente y se comprueb
 Se guardan los datos del usuario y se envía una confirmación
 
 
-##  Módulo de Chat
+###  Módulo de Chat
 
 Al momento de loguearse el usuario de forma segura por TLS, se le permite una conexión mediante tcp al servicio de chat. 
 
@@ -85,7 +85,7 @@ Entramos al modo chat, existen varias funcionalidades que el servidor organiza c
 
 
 
-## Configuracion
+### Configuracion
 
 Arrancar el servidor desde la raiz del proyecto:
 go run server.go
@@ -98,7 +98,7 @@ Extras:
 Se ha añadido un fichero para logs en el servidor, con lo que podemos almacenar todas las acciones generadas por los usuarios y revisar anomalías. 
 
 
-## Conclusiones
+### Conclusiones
 
 Se han cumplido los objetivos satisfactoriamente. Se ha tratado la seguridad de forma especial, aunque no se puede garantizar que el sistema no sea atacado de forma satisfactoria. 
 Hemos introducido un archivo de monitoreo de acciones de los usuarios que nos puede servir para detectar anomalías.
