@@ -71,11 +71,11 @@ Se guardan los datos del usuario y se envía una confirmación
 
 ##  Módulo de Chat
 
-Al momento de loguearse el usuario, se le permite una conexión mediente tcp al módulo de chat, al cual se le envia internamente la contraseña para una reconfirmación del mismo y brindar de una mayor seguridad a la conexión. 
-La primera vez, se realizara el mismo procesamiento que el login, luego la clave codificada en base64 se le suma el usuario
-username + ":::" + util.Encode64(keyLogin)
+Al momento de loguearse el usuario de forma segura por TLS, se le permite una conexión mediante tcp al servicio de chat. 
 
-Luego para todos los mensajes van doblemente codificados.
+Todos los mensajes enviados a partir de este momento por el usuario seran encriptados con el Key generado por el Sha512 del password. Luego el servidor realizara una desencriptacion utilizando el Key almacenado en la fase de autenticación por TLS.
+
+Con esto logramos que los mensajes viajen cifrados. Luego todos los mensajes van doblemente codificados.
 
 Entramos al modo chat, existen varias funcionalidades que el servidor organiza con un manejador:
 /entrar “xxx”               -            Te permite acceder a una sala privada con el nombre “xxx”
@@ -84,7 +84,8 @@ Entramos al modo chat, existen varias funcionalidades que el servidor organiza c
 /dejar “xxx”                -            Abandonas la sala “xxx”
 
 
-Configuracion
+
+## Configuracion
 
 Arrancar el servidor desde la raiz del proyecto:
 go run server.go
@@ -97,7 +98,7 @@ Extras:
 Se ha añadido un fichero para logs en el servidor, con lo que podemos almacenar todas las acciones generadas por los usuarios y revisar anomalías. 
 
 
-# Conclusiones
+## Conclusiones
 
 Se han cumplido los objetivos satisfactoriamente. Se ha tratado la seguridad de forma especial, aunque no se puede garantizar que el sistema no sea atacado de forma satisfactoria. 
 Hemos introducido un archivo de monitoreo de acciones de los usuarios que nos puede servir para detectar anomalías.
