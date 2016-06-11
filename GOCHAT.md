@@ -25,8 +25,6 @@ Recibir mensaje
 
 ###  Módulo de Autenticación
 
-1- Modulo de LOGIN/REGISTRO
-
 Para tener una fuerte seguridad el usuario se conectará al servidor mediante TLS. 
 - El servidor expone un puerto para la recepción de clientes y dispone de un manejador de peticiones
 
